@@ -13,9 +13,9 @@ Live telemetry is transmitted wirelessly over an **IEEE 802.15.4 Zigbee** networ
 ---
 
 ## System Architecture (IoT Level 5)
-1. **Edge Sensing & Actuation Layer (Hardware):** Independent **XBee SMT Grove Development Boards** run embedded **MicroPython** directly on their onboard microcontrollers, polling plug-and-play Grove sensors and controlling an onboard warning LED (`DIO4`).
-2. **Wireless Mesh & Simulation Layer (Network):** Sensor nodes transmit JSON telemetry packets via Zigbee to a central XBee coordinator board. The coordinator bridges live traffic via USB serial into a **GNS3** virtual topology to evaluate routing overhead at data-center scale.
-3. **Cloud Ingestion & Analytics Layer (Cloud/ML):** Combined physical and simulated telemetry logs to **ThingSpeak** for real-time visualization, anomaly detection (Isolation Forest / Z-score / threshold triggers), and closed-loop **TalkBack** alert signaling.
+1. **Edge Sensing Layer (Hardware):** Independent **XBee 3 SMT Grove Development Boards** run embedded **MicroPython** directly on their onboard microcontrollers, polling digital **I2C** sensors (`BMP280`, `ADXL345`, `INA219`) in real time.
+2. **Wireless Mesh & Simulation Layer (Network):** Sensor nodes transmit lightweight **CSV telemetry packets** via Zigbee (`PAN ID: 2026`) to a central XBee coordinator board. The coordinator bridges live traffic via USB serial into a **GNS3** virtual topology to evaluate routing overhead at data-center scale.
+3. **Cloud Ingestion & Analytics Layer (Cloud/ML):** Combined physical and simulated telemetry logs to **ThingSpeak** for real-time visualization, anomaly detection (Isolation Forest / Z-score / threshold triggers), and alert signaling.
 
 ---
 
@@ -24,7 +24,7 @@ Live telemetry is transmitted wirelessly over an **IEEE 802.15.4 Zigbee** networ
 HPC-IoT/
 ├── hardware/       # XBee MicroPython scripts, sensor calibration, & Grove pinouts
 ├── network/        # Digi XCTU Zigbee configs, serial bridge scripts, & GNS3 topologies
-├── cloud_ml/       # ThingSpeak API integration, anomaly detection scripts, & TalkBack logic
+├── cloud_ml/       # ThingSpeak API integration, anomaly detection scripts, & alert logic
 ├── LICENSE         # MIT License
 └── README.md       # Project documentation and setup guide
 ```
@@ -32,9 +32,9 @@ HPC-IoT/
 ---
 
 ## Team Roles & Responsibilities
-* **Johanna Harris (Hardware):** Physical circuit design, Grove sensor interfacing (`I2C`/`AD`), MicroPython edge acquisition scripts, power stability, and LED actuation.
-* **Quesnay (Network):** Zigbee mesh provisioning (PAN IDs/addressing via Digi XCTU), JSON payload formatting, UART serial bridging, and GNS3 (or another simulation software) network scaling/stress simulations.
-* **Kian (Cloud & ML):** ThingSpeak channel setup, real-time cloud data ingestion, anomaly detection/forecasting scripts, and closed-loop TalkBack alert integration.
+* **Johanna Harris (Hardware):** Physical circuit design, Grove sensor interfacing (`I2C`), MicroPython edge acquisition scripts, power stability, and Zigbee node firmware.
+* **Quesnay (Network):** Zigbee mesh provisioning (PAN IDs/addressing via Digi XCTU), CSV payload framing, UART serial bridging, and GNS3 network scaling/stress simulations.
+* **Kian (Cloud & ML):** ThingSpeak channel setup, real-time cloud data ingestion, anomaly detection/forecasting scripts, and alert integration.
 
 ---
 
