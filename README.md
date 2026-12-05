@@ -1,7 +1,7 @@
 
 **IoT-Based Framework for Real-Time Thermal and Power Anomaly Detection in High Performance Computing Systems**
 
-*Developed for EEL 5934: IoT Design (University of Florida) | UF Nelms Conference Showcase*
+*Developed for EGN 4912 - Independent Study/Engineering Research (University of Florida)
 
 ---
 
