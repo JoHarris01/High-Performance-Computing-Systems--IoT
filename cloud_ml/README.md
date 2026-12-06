@@ -241,6 +241,26 @@ Power (mW) = Voltage (V) × Current (mA)
 }
 ```
 
+### XBee Coordinator USB Bridge
+
+Plug the coordinator into the laptop over USB and run the live gateway.
+In a second terminal, activate the same Python environment and run these
+commands from `cloud_ml` after installing the requirements:
+
+```sh
+python -m serial.tools.list_ports
+python serial_bridge.py /dev/cu.usbserial-XXXX
+```
+
+Replace the example port with the coordinator's port. The bridge reads at
+115200 baud and forwards readings to `127.0.0.1:5000`. If the gateway uses
+a different address or port, pass `--host` and `--port`.
+
+Keep the accelerometer still until the bridge reports that it captured its
+baseline. The bridge uses the first valid acceleration reading as the
+reference and reports the magnitude of the change from it in g. Restart the
+bridge with the sensor still if its resting orientation changes.
+
 ### Example TCP Sender
 
 With the live gateway running in another terminal:
